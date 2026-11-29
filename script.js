@@ -74,17 +74,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const htmlElement = document.documentElement;
     const themeIcon = themeToggleBtn.querySelector('i');
     
-    // Default to dark as requested by standard aesthetics
-    let isDark = true; 
+    // Default to light
+    let isDark = false;
     
     themeToggleBtn.addEventListener('click', () => {
         isDark = !isDark;
         if (isDark) {
             htmlElement.setAttribute('data-theme', 'dark');
-            themeIcon.className = 'fas fa-moon';
+            themeIcon.className = 'fas fa-sun';
+            themeToggleBtn.setAttribute('aria-label', 'Switch to light theme');
         } else {
             htmlElement.setAttribute('data-theme', 'light');
             themeIcon.className = 'fas fa-sun';
+            themeToggleBtn.setAttribute('aria-label', 'Switch to dark theme');
         }
     });
 
